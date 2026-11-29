@@ -108,7 +108,7 @@ private struct VoxleyOnboarding: View {
 
                 switch step {
                 case .welcome:
-                    Text("Speak into any text field. Voxley transcribes on your Mac and pastes at your cursor.")
+                    Text("Speak instead of typing. Voxley transcribes on your Mac and can paste at your cursor.")
                         .foregroundStyle(.secondary)
                     Text("Check permissions, set your keyboard shortcut, and try a practice dictation.")
                         .foregroundStyle(.secondary)
@@ -179,13 +179,13 @@ private struct VoxleyOnboarding: View {
 
     private var permissions: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Give Voxley access to listen and paste at your cursor. Apple Speech transcribes on this Mac.")
+            Text("Microphone access is required. Automatic paste is optional: without it, Voxley copies your dictation so you can paste it yourself.")
                 .foregroundStyle(.secondary)
             statusRow("Microphone", detail: controller.microphoneReady ? "Allowed" : "Permission required",
                       ready: controller.microphoneReady) {
                 if !controller.microphoneReady { Button("Allow Microphone", action: controller.allowMicrophone) }
             }
-            statusRow("Automatic paste", detail: controller.accessibilityReady ? "Allowed" : "Permission required",
+            statusRow("Automatic paste (optional)", detail: controller.accessibilityReady ? "Allowed" : "Not enabled",
                       ready: controller.accessibilityReady) {
                 if !controller.accessibilityReady { Button("Open System Settings", action: controller.allowAccessibility) }
             }
@@ -260,7 +260,9 @@ private struct VoxleyOnboarding: View {
             if let lastPaste = controller.lastPasteStatus {
                 Text("Last paste in another app: \(lastPaste)").font(.callout).foregroundStyle(.secondary)
             }
-            Text("To check another app, dictate into an unsent draft there, then return here to see its paste status.")
+            Text(controller.accessibilityReady
+                 ? "To check another app, dictate into an unsent draft there, then return here to see its paste status."
+                 : "Automatic paste is off. Press ⌘V to paste your dictation from the clipboard.")
                 .font(.callout).foregroundStyle(.secondary)
         }
     }
