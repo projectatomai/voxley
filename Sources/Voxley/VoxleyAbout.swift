@@ -62,11 +62,11 @@ struct VoxleyAbout: View {
                     GlassEffectContainer(spacing: 4) {
                         HStack(spacing: 10) {
                             followLink("Website", icon: "globe", destination: Self.website)
-                            followLink("Project ATOM", icon: "atom", destination: VoxleyEngagement.atomURL)
+                            followLink("Help build Project ATOM", icon: "atom", destination: VoxleyEngagement.volunteerURL)
                         }
                     }
                 }
-                Text("A community is coming. Check back at projectatom.ai")
+                Text("Find volunteer work and build with other Project ATOM contributors.")
                     .font(.callout).foregroundStyle(.secondary)
                 Text("A Project ATOM project").font(.caption).foregroundStyle(.secondary)
             }

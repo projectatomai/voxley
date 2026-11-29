@@ -23,7 +23,7 @@ final class VoxleyEngagement {
     nonisolated static let feedbackURL = URL(string: "https://projectatom.ai/apps?app=voxley#feedback")!
     /// Help requests go through the same feedback form.
     nonisolated static let ticketURL = feedbackURL
-    nonisolated static let atomURL = URL(string: "https://projectatom.ai/")!
+    nonisolated static let volunteerURL = URL(string: "https://jobley.ai/volunteer/")!
 
     enum Action: String, CaseIterable { case review, feedback, share, support, apps }
     /// The four boxes on the card.
