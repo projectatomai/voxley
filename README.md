@@ -8,6 +8,8 @@
 
 ---
 
+Want to help build, test, or document the app? Read the [contribution guide](CONTRIBUTING.md).
+
 ## Speak where you type
 
 Voxley lives in the menu bar and stays out of the way until you call it. Click into any text field, press **Control–Shift–Space**, and talk. A small card at the bottom of the screen shows a live waveform and your words as they arrive. Stop, and the text lands where you were.
