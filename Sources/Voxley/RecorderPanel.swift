@@ -117,10 +117,7 @@ private struct RecorderView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             RoundedRectangle(cornerRadius: 17)
-                .fill(.regularMaterial)
-                .overlay {
-                    RoundedRectangle(cornerRadius: 17).fill(.black.opacity(0.26))
-                }
+                .fill(.black)
         }
         .overlay {
             RoundedRectangle(cornerRadius: 17)

@@ -130,10 +130,10 @@ private struct VoxleyOnboarding: View {
                     Spacer()
                     if let next = Step(rawValue: step.rawValue + 1) {
                         Button(step == .welcome ? "Get Started" : "Continue") { step = next }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.borderedProminent).foregroundStyle(.black)
                     } else {
                         Button("Done", action: finish)
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.borderedProminent).foregroundStyle(.black)
                     }
                 }
             }
@@ -141,6 +141,7 @@ private struct VoxleyOnboarding: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .frame(minWidth: 680, minHeight: 450)
+        .background(.black)
         .tint(.voxleyAccent)
         .onChange(of: step, initial: true) {
             startingPresses = controller.shortcutPresses

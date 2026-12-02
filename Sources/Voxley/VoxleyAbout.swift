@@ -5,15 +5,15 @@ import SwiftUI
 final class AboutWindow {
     private var window: NSWindow?
 
-    func show(openSupport: @escaping () -> Void) {
+    func show() {
         if window == nil {
             let window = NSPanel(
-                contentRect: NSRect(x: 0, y: 0, width: 510, height: 640),
+                contentRect: NSRect(x: 0, y: 0, width: 510, height: 300),
                 styleMask: [.titled, .closable], backing: .buffered, defer: false
             )
             window.title = "About Voxley"
             window.isReleasedWhenClosed = false
-            window.contentView = NSHostingView(rootView: VoxleyAbout(openSupport: openSupport))
+            window.contentView = NSHostingView(rootView: VoxleyAbout())
             window.center()
             self.window = window
         }
@@ -24,8 +24,7 @@ final class AboutWindow {
 }
 
 struct VoxleyAbout: View {
-    private static let website = VoxleyEngagement.website
-    let openSupport: () -> Void
+    private static let website = URL(string: "https://voxley.si/")!
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -45,7 +44,7 @@ struct VoxleyAbout: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Voxley").font(.largeTitle.weight(.semibold))
-                        Text("Version \(version) · A Project ATOM project")
+                        Text("Version \(version)")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -53,33 +52,23 @@ struct VoxleyAbout: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Support Voxley").font(.headline)
-                    VoxleySupportLinks(openSupport: openSupport)
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
                     Text("Follow Voxley").font(.headline)
-                    GlassEffectContainer(spacing: 4) {
-                        HStack(spacing: 10) {
-                            followLink("Website", icon: "globe", destination: Self.website)
-                            followLink("Help build Project ATOM", icon: "atom", destination: VoxleyEngagement.volunteerURL)
-                        }
-                    }
+                    followLink("Website", icon: "globe", destination: Self.website)
                 }
-                Text("Find volunteer work and build with other Project ATOM contributors.")
-                    .font(.callout).foregroundStyle(.secondary)
-                Text("A Project ATOM project").font(.caption).foregroundStyle(.secondary)
             }
             .padding(24)
             .frame(maxWidth: 540, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .background(.black)
+        .tint(.voxleyAccent)
     }
 
     private func followLink(_ title: LocalizedStringKey, icon: String, destination: URL) -> some View {
         Link(destination: destination) {
             Label {
                 Text(title)
+                    .foregroundStyle(Color.voxleyAccent)
             } icon: {
                 Image(systemName: icon)
                     .foregroundStyle(Color.voxleyAccent)

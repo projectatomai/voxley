@@ -56,8 +56,6 @@ final class DictationController {
     private(set) var testingPracticePaste = false
     @ObservationIgnored weak var practiceWindow: NSWindow?
     @ObservationIgnored weak var shortcutProbeWindow: NSWindow?
-    @ObservationIgnored var onDictationStarted: (() -> Void)?
-    @ObservationIgnored var onDictationFinished: (() -> Void)?
     /// Receives the transcript of a Refine dictation and the app it started in.
     @ObservationIgnored var onRefineReady: ((String, Destination) -> Void)?
     var message: String?
@@ -328,7 +326,6 @@ final class DictationController {
         if target.isPractice { lastPracticePasteStatus = nil }
         pasteNeedsAttention = false
         phase = .preparing
-        if !target.isPractice, kind == .paste { onDictationStarted?() }
 
         if speechPreparation == nil { prepareSpeech() }
         let preparation = speechPreparation
@@ -449,8 +446,6 @@ final class DictationController {
             library.history.insert(entry, at: 0)
             save()
         }
-        VoxleyEngagement.shared.completedDictation(text: text)
-        onDictationFinished?()
     }
 
     func exportBackup() {

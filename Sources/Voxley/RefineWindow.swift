@@ -118,7 +118,7 @@ struct RefineView: View {
         .padding(.top, 34)
         .padding(.bottom, 16)
         .frame(minWidth: 380, minHeight: 440)
-        .background(.regularMaterial)
+        .background(.black)
         .tint(.voxleyAccent)
         .onAppear { focus = .draft }
         .onExitCommand(perform: close)
@@ -203,7 +203,7 @@ struct RefineView: View {
             } label: {
                 Label("Refine", systemImage: "sparkles")
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).foregroundStyle(.black)
             .disabled(!session.canRefine)
             .help(session.modelReady ? "Refine the draft with Apple Intelligence" : session.modelStatus)
         }
@@ -224,7 +224,7 @@ struct RefineView: View {
                 .disabled(session.draft.isEmpty)
             Button(returnAppName().map { "Copy and Return to \($0)" } ?? "Copy and Close", action: copyAndReturn)
                 .keyboardShortcut(.return, modifiers: .command)
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.borderedProminent).foregroundStyle(.black)
                 .disabled(session.draft.isEmpty)
         }
     }

@@ -15,9 +15,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.20</string>
+	<string>1.0.22</string>
 	<key>CFBundleVersion</key>
-	<string>38</string>
+	<string>40</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>LSUIElement</key>
@@ -25,7 +25,7 @@
 	<key>NSAccentColorName</key>
 	<string>AccentColor</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>A Project ATOM project</string>
+	<string>© Voxley</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Voxley uses your microphone to transcribe what you say on this Mac.</string>
 </dict>
