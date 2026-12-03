@@ -10,6 +10,12 @@
 
 Want to help build, test, or document the app? Read the [contribution guide](CONTRIBUTING.md).
 
+## Language: Rust first
+
+Rust is our programming language of choice across all of our products, this one included. New apps, features, tools, services and firmware are written in Rust. Web pages may use HTML, CSS and JavaScript where a browser needs them, with Rust compiled to WebAssembly where it fits. Do not start new work in Swift or any other platform-only language.
+
+Status: This app is written in Swift today. It is a candidate to port to Rust. Keep the working Swift code running until the port is planned; don't rewrite it piecemeal.
+
 ## Speak where you type
 
 Voxley lives in the menu bar and stays out of the way until you call it. Click into any text field, press **Control–Shift–Space**, and talk. A small card at the bottom of the screen shows a live waveform and your words as they arrive. Stop, and the text lands where you were.
